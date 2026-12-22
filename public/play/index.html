@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Onewanko: sign up to play</title>
+    <meta name="theme-color" content="#14212b" />
+    <meta name="description" content="Explore an endless land, fly over it and build in it, together with other people. It runs in your browser, with nothing to install." />
+    <link rel="canonical" href="https://onewanko.com/play" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Want to play Onewanko?" />
+    <meta property="og:description" content="Explore an endless land, fly over it and build in it, together with other people. It runs in your browser, with nothing to install." />
+    <meta property="og:url" content="https://onewanko.com/play" />
+    <meta property="og:image" content="https://onewanko.com/play/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@onewankolabs" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preload" href="/play/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/play/page.css" />
+  </head>
+  <body>
+    <picture class="view">
+      <source media="(min-width: 860px)" srcset="/play/wide.webp" />
+      <img src="/play/phone.webp" width="1000" height="1000" alt="Players with capes and backpacks flying together over a river and a forest" />
+    </picture>
+    <main>
+      <h1>Onewanko</h1>
+      <p class="about">Explore an endless land, fly over it and build in it, together with other people. It runs in your browser, with nothing to install.</p>
+
+      <!-- Netlify finds this form when the site is built, and keeps what people send under Forms. -->
+      <form id="sign-up" name="play" method="post" action="/play/thanks/" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="play" />
+        <input type="hidden" name="from" id="from" value="" />
+        <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" placeholder="you@example.com" required />
+
+        <fieldset>
+          <legend>Where would you play? <span>Optional</span></legend>
+          <div class="choices">
+            <label><input type="radio" name="device" value="Phone" /> Phone</label>
+            <label><input type="radio" name="device" value="Computer" /> Computer</label>
+            <label><input type="radio" name="device" value="Both" /> Both</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Would you pay for it? <span>Optional</span></legend>
+          <div class="choices">
+            <label><input type="radio" name="pay" value="Only if free" /> Only if free</label>
+            <label><input type="radio" name="pay" value="Once" /> Once</label>
+            <label><input type="radio" name="pay" value="Monthly" /> Monthly</label>
+          </div>
+        </fieldset>
+
+        <button id="send" type="submit">Tell me when I can play</button>
+        <p id="problem" class="problem" role="alert" hidden></p>
+      </form>
+      <p class="small">The game isn’t open yet. We only use your email to tell you about it. To be taken off the list, write to <a href="mailto:contact@onewanko.com">contact@onewanko.com</a>. For people of 13 and older.</p>
+    </main>
+    <script src="/play/page.js"></script>
+  </body>
+</html>
